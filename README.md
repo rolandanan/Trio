@@ -33,8 +33,8 @@
 
 以下为真实 App 的模拟器截图，使用虚构演示数据；历史截图可能与当前版本细节不同。
 
-<p><img src="screenshots/01-home.png" width="30%" alt="首页仪表盘"> <img src="screenshots/02-money.png" width="30%" alt="账单记录"> <img src="screenshots/03-subscriptions.png" width="30%" alt="订阅管理"></p>
-<p><img src="screenshots/04-things.png" width="30%" alt="物品管理"> <img src="screenshots/05-dark-mode.png" width="30%" alt="深色模式"></p>
+<p><img src="screenshots/01-home.png" width="260" alt="首页仪表盘"> <img src="screenshots/02-money.png" width="260" alt="账单记录"> <img src="screenshots/03-subscriptions.png" width="260" alt="订阅管理"></p>
+<p><img src="screenshots/04-things.png" width="260" alt="物品管理"> <img src="screenshots/05-dark-mode.png" width="260" alt="深色模式"></p>
 
 ## 按自己的方式使用
 
