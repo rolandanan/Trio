@@ -9,6 +9,10 @@ spec=importlib.util.spec_from_file_location('repository_guard',SCRIPT)
 guard=importlib.util.module_from_spec(spec); spec.loader.exec_module(guard)
 
 class RepositoryGuardTests(unittest.TestCase):
+    def test_public_legal_documents_do_not_allow_application_source(self):
+        for name in ['COPYRIGHT.md', 'SOFTWARE_LICENSE.md', 'THIRD_PARTY_NOTICES.md']:
+            self.assertEqual(guard.inspect(name, b'Public legal terms', 'public'), [])
+            self.assertTrue(guard.inspect(name, b'import '+b'SwiftUI\nstruct InternalView: View {}', 'public'))
     def test_public_docs_and_real_png_are_allowed(self):
         self.assertEqual(guard.inspect('README.md',b'Trio public download instructions','public'),[])
         self.assertEqual(guard.inspect('assets/icon.png',b'\x89PNG\r\n\x1a\nfixture','public'),[])

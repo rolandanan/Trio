@@ -12,7 +12,7 @@ BLOCKED = {'.ipa', '.p12', '.pfx', '.p8', '.pem', '.key', '.cer', '.der',
            '.mobileprovision', '.provisionprofile', '.sqlite', '.sqlite3', '.db',
            '.realm', '.store', '.storedata', '.zip', '.tgz', '.gz', '.xcuserstate'}
 ROOT_TEXT = {'README.md', 'CHANGELOG.md', 'LICENSE', 'PRIVACY.md', 'SECURITY.md',
-             '.gitignore', '.gitleaks.toml', 'SHA256SUMS.txt'}
+             '.gitignore', '.gitleaks.toml', 'SHA256SUMS.txt', 'COPYRIGHT.md', 'SOFTWARE_LICENSE.md', 'THIRD_PARTY_NOTICES.md'}
 PUBLIC_CODE = {'Scripts/repository_guard.py', 'Tests/test_repository_guard.py', '.githooks/pre-push',
                'Scripts/release_asset_guard.py', 'Tests/test_release_asset_guard.py'}
 MEDIA = {'.png': b'\x89PNG\r\n\x1a\n', '.jpg': b'\xff\xd8', '.jpeg': b'\xff\xd8',
