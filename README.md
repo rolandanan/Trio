@@ -80,11 +80,21 @@
 
 ## 下载
 
-当前版本：**Trio v1.2.1（Build 4）**
+当前稳定版：**Trio v1.2.1（Build 4）**
 
 ### [⬇️ 下载最新 Trio IPA](https://github.com/rolandanan/Trio/releases/latest)
 
 当前公开 IPA 未签名，需要使用合法可用的签名方式安装。详见[安装说明](docs/INSTALLATION.md)。
+
+### V1.3.0 预发布 · Build 7
+
+[下载 v1.3.0-preview.2 IPA](https://github.com/rolandanan/Trio/releases/tag/v1.3.0-preview.2)
+
+“记录 / 报表”已移到日历上方并占满整行；新增订阅实际付款去重、物品出售维护与成本、首页自定义、备份恢复改进、小组件和快捷指令。
+
+本轮 42 项选定单元与原生 UI 测试通过，Debug、Release、Archive 和签名导出通过。真实 iPhone 升级、Face ID/相机/通知、全部桌面与锁屏小组件及快捷指令系统流程尚待完整验收。
+
+公开预发布 IPA 已移除签名和设备授权文件，须自行合法签名；包含 Widget 扩展，所用签名方式需要正确处理扩展与 App Group。安装前请先导出完整 JSON 备份并保留稳定版安装包。预发布不会替换本仓库的 Latest 稳定版。
 
 ## 安装
 
