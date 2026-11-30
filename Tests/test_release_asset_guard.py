@@ -1,4 +1,5 @@
 import importlib.util
+import io
 import plistlib
 import tempfile
 import unittest
@@ -28,5 +29,18 @@ class ReleaseAssetGuardTests(unittest.TestCase):
         self.assertNotIn(secret.decode(),str(issues))
     def test_unexpected_application_is_rejected(self):
         self.assertIn('unexpected application identifier',guard.audit(self.package(bundle='com.example.other')))
+    def test_nested_archive_cannot_hide_signing_material(self):
+        data=io.BytesIO()
+        with zipfile.ZipFile(data,'w') as archive:
+            archive.writestr('nested/identity.p12',b'fixture')
+        self.assertTrue(guard.audit(self.package({'Payload/Trio.app/resources.zip':data.getvalue()})))
+    def test_local_paths_are_reported_without_value(self):
+        value=b'/'+b'Users/'+b'fictional-user/project'
+        issues=guard.audit(self.package({'Payload/Trio.app/binary':value}))
+        self.assertIn('local development path in public package',issues)
+        self.assertNotIn(value.decode(),str(issues))
+    def test_distribution_and_debug_resources_are_rejected(self):
+        for name in ['SC_Info/receipt','.DS_Store','debug.log']:
+            self.assertTrue(guard.audit(self.package({'Payload/Trio.app/'+name:b'fixture'})))
 
 if __name__=='__main__': unittest.main()
