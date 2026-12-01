@@ -53,9 +53,9 @@
 
 ## 实际界面
 
-以下为已有真实 App 模拟器截图，使用虚构演示数据；历史界面可能与当前版本细节不同。
+以下均为真实 App 模拟器截图：首页展示空数据环境，其余使用历史虚构演示数据，界面细节可能与当前版本不同。
 
-<p><img src="screenshots/02-money.png" width="260" alt="账单记录"> <img src="screenshots/03-subscriptions.png" width="260" alt="订阅管理"></p>
+<p><img src="screenshots/07-home-v131.png" width="260" alt="Trio 首页空数据演示"> <img src="screenshots/02-money.png" width="260" alt="账单记录"> <img src="screenshots/03-subscriptions.png" width="260" alt="订阅管理"></p>
 <p><img src="screenshots/04-things.png" width="260" alt="物品管理"> <img src="screenshots/05-dark-mode.png" width="260" alt="深色模式"></p>
 
 ## 按自己的方式使用
