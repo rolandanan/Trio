@@ -14,7 +14,7 @@ BLOCKED = {'.ipa', '.p12', '.pfx', '.p8', '.pem', '.key', '.cer', '.der',
 ROOT_TEXT = {'README.md', 'CHANGELOG.md', 'LICENSE', 'PRIVACY.md', 'SECURITY.md',
              '.gitignore', '.gitleaks.toml', 'SHA256SUMS.txt', 'COPYRIGHT.md', 'SOFTWARE_LICENSE.md', 'THIRD_PARTY_NOTICES.md'}
 PUBLIC_CODE = {'Scripts/repository_guard.py', 'Tests/test_repository_guard.py', '.githooks/pre-push',
-               'Scripts/release_asset_guard.py', 'Tests/test_release_asset_guard.py'}
+               'Scripts/release_asset_guard.py', 'Tests/test_release_asset_guard.py', 'Scripts/sync_release_docs.py', 'Tests/test_release_docs_guard.py'}
 MEDIA = {'.png': b'\x89PNG\r\n\x1a\n', '.jpg': b'\xff\xd8', '.jpeg': b'\xff\xd8',
          '.gif': b'GIF8', '.webp': b'RIFF'}
 TOKENS = re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|AKIA[A-Z0-9]{16}|sk-proj-[A-Za-z0-9_-]{30,})')
