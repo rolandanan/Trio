@@ -29,6 +29,11 @@ jobs:
           persist-credentials: false
       - name: Test repository guard
         run: python3 -m unittest discover -s Tests -p 'test_*guard.py' -v
+      - name: Check published release links
+        if: github.event_name != 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/sync_release_docs.py --check
       - name: Enforce repository boundary
         run: python3 Scripts/repository_guard.py --mode public --history
       - name: Download and verify pinned secret scanner

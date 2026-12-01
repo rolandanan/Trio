@@ -20,13 +20,20 @@ class ReleaseAssetGuardTests(unittest.TestCase):
         return path
     def test_sanitized_package_is_accepted(self): self.assertEqual(guard.audit(self.package()),[])
     def test_profiles_keys_databases_and_sources_are_rejected(self):
-        for name in ['embedded.mobileprovision','identity.p12','data.sqlite','Private.swift','_CodeSignature/CodeResources']:
+        for name in ['embedded.mobileprovision','identity.p12','data.sqlite','Private.swift','_CodeSignature/CodeResources','Module.swiftinterface','App.dSYM/Contents/Resources/DWARF/App']:
             self.assertTrue(guard.audit(self.package({'Payload/Trio.app/'+name:b'fixture'})))
     def test_renamed_private_key_and_unsafe_paths_are_rejected(self):
         secret=b'-----'+b'BEGIN PRIVATE'+b' KEY-----\nfixture\n'
         issues=guard.audit(self.package({'Payload/Trio.app/note.txt':secret,'../escape':b'fixture'}))
         self.assertTrue(any('private key contents' in x for x in issues)); self.assertIn('unsafe archive path',issues)
         self.assertNotIn(secret.decode(),str(issues))
+    def test_origin_files_are_required_and_key_is_pinned(self):
+        path=self.package()
+        self.assertIn('missing source verification file',guard.verify_origin(path))
+        (path.parent/'Trio-release-ed25519.pub.txt').write_bytes(b'wrong public key')
+        Path(str(path)+'.sha256').write_text('0'*64+'  '+path.name+'\n')
+        Path(str(path)+'.sha256.sig').write_bytes(b'not a signature')
+        self.assertIn('untrusted release public key',guard.verify_origin(path))
     def test_unexpected_application_is_rejected(self):
         self.assertIn('unexpected application identifier',guard.audit(self.package(bundle='com.example.other')))
     def test_nested_archive_cannot_hide_signing_material(self):

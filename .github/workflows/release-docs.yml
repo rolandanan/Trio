@@ -1,0 +1,80 @@
+name: Synchronize published release documentation
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+    inputs:
+      check_only:
+        type: boolean
+        default: true
+        description: Only verify current metadata
+permissions:
+  contents: read
+concurrency:
+  group: release-documentation
+  cancel-in-progress: false
+jobs:
+  update:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.check_only) || (github.event_name == 'release' && !github.event.release.prerelease)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install verified push guard
+        env:
+          SCANNER_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          printf '%s  %s\n' "$SCANNER_SHA256" "$RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check --status
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          git config core.hooksPath .githooks
+          git config trio.repositoryKind public
+          git config trio.gitleaksPath "$RUNNER_TEMP/gitleaks"
+          git config trio.gitleaksSha256 "$(sha256sum "$RUNNER_TEMP/gitleaks" | cut -d ' ' -f1)"
+      - name: Synchronize stable metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.check_only }}
+        run: |
+          if [ "$CHECK_ONLY" = true ]; then
+            python3 Scripts/sync_release_docs.py --check
+            exit 0
+          fi
+          python3 Scripts/sync_release_docs.py
+          if git diff --quiet; then exit 0; fi
+          python3 -m unittest discover -s Tests -p 'test_*guard.py' -v
+          python3 Scripts/repository_guard.py --mode public --history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="automation/release-docs-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git add README.md docs/INSTALLATION.md CHANGELOG.md
+          git commit -m 'docs: synchronize latest published stable version'
+          gh auth setup-git
+          git push origin "$branch"
+          printf '%s\n' 'Synchronize the published stable release metadata. Required security checks and branch protection still apply.' > "$RUNNER_TEMP/release-docs-pr.md"
+          if ! gh pr create --base main --head "$branch" --title 'Synchronize official release documentation' --body-file "$RUNNER_TEMP/release-docs-pr.md"; then
+            printf 'Documentation branch prepared. A maintainer must open the protected PR: https://github.com/rolandanan/Trio/compare/main...%s\n' "$branch"
+            exit 1
+          fi
+
+  verify:
+    if: github.event_name == 'workflow_dispatch' && inputs.check_only
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/sync_release_docs.py --check

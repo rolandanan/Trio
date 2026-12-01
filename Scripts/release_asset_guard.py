@@ -12,8 +12,23 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
-FORBIDDEN={'.mobileprovision','.provisionprofile','.p12','.pfx','.p8','.key','.pem','.cer','.der','.sqlite','.sqlite3','.db','.store','.storedata','.realm','.swift','.xcuserstate'}
+FORBIDDEN={'.mobileprovision','.provisionprofile','.p12','.pfx','.p8','.key','.pem','.cer','.der','.sqlite','.sqlite3','.db','.store','.storedata','.realm','.swift','.swiftinterface','.swiftmodule','.swiftdoc','.swiftsourceinfo','.bcsymbolmap','.xcconfig','.xcuserstate'}
 PRIVATE_KEY=re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----')
+PUBLIC_KEY_SHA256='5ff95791ed2b62bf31071d31bb2a20b88d86e93f5f984d9c4c6c65d8270ef616'
+
+def verify_origin(path):
+    """Verify the existing raw Ed25519 signature over the exact checksum bytes."""
+    key=path.parent/'Trio-release-ed25519.pub.txt'
+    checksum=Path(str(path)+'.sha256'); signature=Path(str(checksum)+'.sig')
+    if not all(p.is_file() for p in [key,checksum,signature]):return ['missing source verification file']
+    if hashlib.sha256(key.read_bytes()).hexdigest()!=PUBLIC_KEY_SHA256:return ['untrusted release public key']
+    try: text=checksum.read_text(encoding='ascii')
+    except (UnicodeError,OSError):return ['invalid checksum encoding']
+    match=re.fullmatch(r'([0-9a-fA-F]{64})[ \t]+\*?([^\r\n]+)\n?',text)
+    if not match or match[2]!=path.name:return ['invalid checksum filename or format']
+    if match[1].lower()!=hashlib.sha256(path.read_bytes()).hexdigest():return ['checksum mismatch']
+    result=subprocess.run(['openssl','pkeyutl','-verify','-rawin','-pubin','-inkey',str(key),'-in',str(checksum),'-sigfile',str(signature)],capture_output=True)
+    return [] if result.returncode==0 else ['release signature verification failed']
 
 def audit(path, _depth=0):
     issues=[]
@@ -33,6 +48,7 @@ def audit(path, _depth=0):
             if name.suffix.lower() in FORBIDDEN or name.name=='.env' or name.name.startswith('.env.'):
                 issues.append('sensitive or source file: '+member.filename)
             if '_CodeSignature' in name.parts: issues.append('signature resources in public package')
+            if any(part.lower().endswith('.dsym') for part in name.parts):issues.append('debug symbols in public package')
             if 'SC_Info' in name.parts or name.suffix.lower() in {'.dsym','.log','.crash','.tmp'} or name.name in {'.DS_Store','.git'}:
                 issues.append('development or distribution resource in public package')
             if not member.is_dir():
@@ -62,6 +78,9 @@ def main():
     def check(path,label,expected=None):
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         issues=audit(path)
+        match=re.fullmatch(r'Trio-v(\d+)\.(\d+)\.(\d+)\.ipa',path.name)
+        requires_origin=bool(match and tuple(map(int,match.groups()))>=(1,3,0))
+        if requires_origin or Path(str(path)+'.sha256.sig').exists():issues.extend(verify_origin(path))
         if expected and expected!='sha256:'+digest: issues.append('GitHub asset digest mismatch')
         reports.append({'asset':label,'sha256':digest,'issues':issues})
     if args.directory:
@@ -78,6 +97,12 @@ def main():
                     if not re.fullmatch(r'Trio-v[0-9][A-Za-z0-9.+-]*\.ipa',name): raise SystemExit('Unexpected IPA asset filename.')
                     with tempfile.TemporaryDirectory(prefix='trio-public-asset-') as temp:
                         subprocess.run(['gh','release','download',release['tag_name'],'--repo',args.repo,'--pattern',name,'--dir',temp],capture_output=True,check=True)
+                        names={a['name'] for a in release['assets']}
+                        if name+'.sha256.sig' in names:
+                            required=[name+'.sha256',name+'.sha256.sig','Trio-release-ed25519.pub.txt']
+                            if not all(item in names for item in required):raise SystemExit('Incomplete release source verification files.')
+                            for item in required:
+                                subprocess.run(['gh','release','download',release['tag_name'],'--repo',args.repo,'--pattern',item,'--dir',temp],capture_output=True,check=True)
                         check(Path(temp)/name,name,asset.get('digest'))
     if not reports: raise SystemExit('No public IPA assets were inspected.')
     print(json.dumps(reports,indent=2))
