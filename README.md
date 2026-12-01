@@ -6,7 +6,7 @@
 一款本地优先的 iOS 个人财务与物品管理 App，将日常记账、订阅管理和物品管理整合在一个应用中。
 
 <p align="center">
-<a href="https://github.com/rolandanan/Trio/releases/latest"><img src="https://img.shields.io/github/v/release/rolandanan/Trio?label=最新正式版" alt="最新正式版本"></a>
+<a href="https://github.com/rolandanan/Trio/releases/latest"><img src="https://img.shields.io/github/v/release/rolandanan/Trio?label=Version" alt="最新正式版本"></a>
 <img src="https://img.shields.io/badge/iOS-18%2B-606060" alt="iOS 18 及以上">
 <img src="https://img.shields.io/badge/本地优先-设计-606060" alt="本地优先">
 <img src="https://img.shields.io/badge/闭源软件-官方发布-606060" alt="闭源软件官方发布">
