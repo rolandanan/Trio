@@ -26,7 +26,7 @@
 
 1. 进入 Release 下载 `.ipa` 安装包，**不要下载页面底部的 Source code (zip / tar.gz)**；后者是发布仓库资料，不是 iOS 安装包。
 2. 这是未签名 IPA，需自行使用合法兼容的签名方式，例如 AltStore、SideStore、Sideloadly 或个人证书。不同工具与系统的支持范围不同；TrollStore 不作为本应用已验证的兼容安装方案。
-3. 包内包含 Widget 扩展。免费 Apple 个人团队签名通常需 7 天续签，并受 App ID / 已安装应用额度约束；扩展和 App Group 必须正确处理，不能只签主 App。具体额度以 Apple 与工具当前说明为准。
+3. 包内包含 Widget 扩展。免费 Apple 个人团队签名通常需 7 天续签，并受 App ID / 已安装应用额度约束；扩展和 App Group 必须正确处理，不能只签主 App。具体额度以 [Apple 个人团队说明](https://developer.apple.com/help/account/basics/about-your-developer-account)与工具当前说明为准。
 4. **覆盖升级前先导出完整 JSON 备份，不要先卸载旧 App。** 真机升级、正常重签名及部分系统交互仍待完整验收，详见安装指南。
 
 ## 三种记录，一个地方
