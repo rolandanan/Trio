@@ -19,6 +19,9 @@ def synchronize(root,release,check=False):
     updates={}
     p=root/'README.md';old=p.read_text();new,n=re.subn(r'(?s)(<!-- release-current:start -->\n).*?(\n<!-- release-current:end -->)',lambda m:m[1]+block+m[2],old)
     if n!=1:raise ValueError('Expected one managed README release block')
+    preview=re.search(r'(?s)<!-- preview-release:start v(\d+\.\d+\.\d+) -->.*?<!-- preview-release:end -->\n?',new)
+    if preview and tuple(map(int,version[1:].split('.')))>=tuple(map(int,preview[1].split('.'))):
+        new=new[:preview.start()]+new[preview.end():]
     if new!=old:updates[p]=new
     p=root/'docs/INSTALLATION.md';old=p.read_text();new,n=re.subn(r'当前公开版本：.*',f'当前公开版本：**{version}**。下载入口以[最新正式 Release](https://github.com/rolandanan/Trio/releases/latest)为准。',old)
     if n!=1:raise ValueError('Expected one installation version line')
