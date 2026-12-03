@@ -16,9 +16,9 @@
 
 
 <!-- release-current:start -->
-当前公开正式版本：**Trio v1.3.2**
+当前公开正式版本：**Trio v1.3.3**
 
-**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.2/Trio-v1.3.2.ipa)**
+**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.3/Trio-v1.3.3.ipa)**
 <!-- release-current:end -->
 
 [安装指南](docs/INSTALLATION.md) · [更新日志](CHANGELOG.md) · [历史版本](https://github.com/rolandanan/Trio/releases)
