@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.3.3
+
+正式版本及更新说明见[官方 Release](https://github.com/rolandanan/Trio/releases/tag/v1.3.3)。
+
 ## v1.3.2 — 2026-12-03
 
 - 全面修复二级与三级可滚动页面底部被 Dock 遮挡的问题，建立全局动态安全区避让机制。
