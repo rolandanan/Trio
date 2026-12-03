@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.3.2
+
+正式版本及更新说明见[官方 Release](https://github.com/rolandanan/Trio/releases/tag/v1.3.2)。
+
 ## v1.3.1（预发布）
 
 - 优化关于页，完善版权、使用许可、隐私及第三方说明，支持离线查看。
