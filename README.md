@@ -14,18 +14,11 @@
 
 ## 下载 Trio
 
-<!-- preview-release:start v1.3.1 -->
-**最新公开预发布：[Trio v1.3.1](https://github.com/rolandanan/Trio/releases/tag/v1.3.1)**
-
-**[下载 v1.3.1 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.1/Trio-v1.3.1.ipa)**
-
-36 项选定自动化测试已通过；真机升级、正常重签名、部分系统功能与真机性能仍待验收。此版本为 Pre-release，正式 Latest 保留为下方版本。升级前先导出完整 JSON 备份，不要先卸载。
-<!-- preview-release:end -->
 
 <!-- release-current:start -->
-当前公开正式版本：**Trio v1.3.0**
+当前公开正式版本：**Trio v1.3.1**
 
-**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.0/Trio-v1.3.0.ipa)**
+**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.1/Trio-v1.3.1.ipa)**
 <!-- release-current:end -->
 
 [安装指南](docs/INSTALLATION.md) · [更新日志](CHANGELOG.md) · [历史版本](https://github.com/rolandanan/Trio/releases)
