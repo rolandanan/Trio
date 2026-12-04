@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.3.4
+
+正式版本及更新说明见[官方 Release](https://github.com/rolandanan/Trio/releases/tag/v1.3.4)。
+
 ## v1.3.3
 
 正式版本及更新说明见[官方 Release](https://github.com/rolandanan/Trio/releases/tag/v1.3.3)。
