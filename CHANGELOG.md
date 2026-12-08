@@ -1,5 +1,9 @@
 # 更新日志
 
+## v1.3.5
+
+正式版本及更新说明见[官方 Release](https://github.com/rolandanan/Trio/releases/tag/v1.3.5)。
+
 ## v1.3.4 — 2026-12-04
 
 - **高通透 Liquid Glass 悬浮底栏升级**：全面释放原生液态玻璃折射通透感与流光边缘高光（specular rim），升级带微高光轮廓与自然绿微光晕的立体选中内胶囊，列表内容从底栏下方自然划过穿透折射。
