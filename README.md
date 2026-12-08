@@ -7,7 +7,7 @@
 
 <p align="center">
 <a href="https://github.com/rolandanan/Trio/releases/latest"><img src="https://img.shields.io/github/v/release/rolandanan/Trio?label=Version" alt="最新正式版本"></a>
-<img src="https://img.shields.io/badge/iOS-18%2B-606060" alt="iOS 18 及以上">
+<img src="https://img.shields.io/badge/iOS-17%2B-606060" alt="iOS 17 及以上">
 <img src="https://img.shields.io/badge/本地优先-设计-606060" alt="本地优先">
 <img src="https://img.shields.io/badge/闭源软件-官方发布-606060" alt="闭源软件官方发布">
 </p>
@@ -16,9 +16,9 @@
 
 
 <!-- release-current:start -->
-当前公开正式版本：**Trio v1.3.4**
+当前公开正式版本：**Trio v1.3.5**
 
-**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.4/Trio-v1.3.4.ipa)**
+**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.5/Trio-v1.3.5.ipa)**
 <!-- release-current:end -->
 
 [安装指南](docs/INSTALLATION.md) · [更新日志](CHANGELOG.md) · [历史版本](https://github.com/rolandanan/Trio/releases)
