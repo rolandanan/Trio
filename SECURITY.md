@@ -21,12 +21,12 @@ SHA-256 用于核对文件完整性；独立发布清单数字签名用于增强
 固定发布公钥：[Trio-release-ed25519.pub.txt](docs/Trio-release-ed25519.pub.txt)。以下指纹采用 **PEM 文件原始字节（UTF-8、LF 换行及末尾换行）SHA-256**，不是 DER 或 SSH 指纹：
 
 ```text
-5ff95791ed2b62bf31071d31bb2a20b88d86e93f5f984d9c4c6c65d8270ef616
+e6ef6c59bc85401c19cf2a44f950913e5972753e829568796cf0885a5d39078d
 ```
 
 ```text
 -----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEA/h0lrhywU5W3yJjvqRs6oFFrFDU4fCblRCXW8S4+WIc=
+MCowBQYDK2VwAyEAczY+nrMUs8HR3MOiXSDDiQ3ZKPMU8/diWEvPxUqEMQM=
 -----END PUBLIC KEY-----
 ```
 

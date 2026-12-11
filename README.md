@@ -16,9 +16,9 @@
 
 
 <!-- release-current:start -->
-当前公开正式版本：**Trio v1.3.5**
+当前公开正式版本：**Trio v1.3.6**
 
-**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.5/Trio-v1.3.5.ipa)**
+**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.6/Trio-v1.3.6.ipa)**
 <!-- release-current:end -->
 
 [安装指南](docs/INSTALLATION.md) · [更新日志](CHANGELOG.md) · [历史版本](https://github.com/rolandanan/Trio/releases)
@@ -32,9 +32,9 @@
 
 ## 三种记录，一个地方
 
-### 账单与预算
+### 账单、储值卡与预算
 
-记录收入和支出，管理分类与预算，通过账单日历、趋势与分类报表掌握资金流动；快捷记账减少重复操作。
+记录收入和支出，管理分类与预算，在账单页三段切换中集中管理门店储值卡（三秒核销、充赠折扣折算、防重复记账与条形码扫码展示），并通过账单日历、趋势与分类报表掌握资金流动；快捷记账减少重复操作。
 
 ### 订阅与续费
 
@@ -66,12 +66,12 @@ Trio 采用本地优先的数据管理设计。主动使用 WebDAV、局域网�
 固定发布公钥：[Trio-release-ed25519.pub.txt](docs/Trio-release-ed25519.pub.txt)。以下指纹采用 **PEM 文件原始字节（UTF-8、LF 换行及末尾换行）SHA-256**，不是 DER 或 SSH 指纹：
 
 ```text
-5ff95791ed2b62bf31071d31bb2a20b88d86e93f5f984d9c4c6c65d8270ef616
+e6ef6c59bc85401c19cf2a44f950913e5972753e829568796cf0885a5d39078d
 ```
 
 ```text
 -----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEA/h0lrhywU5W3yJjvqRs6oFFrFDU4fCblRCXW8S4+WIc=
+MCowBQYDK2VwAyEAczY+nrMUs8HR3MOiXSDDiQ3ZKPMU8/diWEvPxUqEMQM=
 -----END PUBLIC KEY-----
 ```
 

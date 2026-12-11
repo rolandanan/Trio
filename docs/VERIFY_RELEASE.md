@@ -7,7 +7,7 @@
 长期固定副本：[仓库公钥](Trio-release-ed25519.pub.txt)。指纹计算方式为 **PEM 文件原始字节 SHA-256**，包含 LF 换行和末尾换行，不是 DER 或 OpenSSH 指纹；不要在编辑器中转换换行再比较。
 
 ```text
-5ff95791ed2b62bf31071d31bb2a20b88d86e93f5f984d9c4c6c65d8270ef616
+e6ef6c59bc85401c19cf2a44f950913e5972753e829568796cf0885a5d39078d
 ```
 
 首次指纹应通过事先可信的渠道核对，并独立保存公钥。仅从同一个 Release 同时取得公钥和签名，不能证明该渠道本身没有被攻陷。README 和 SECURITY 固定值增加可审计性，但同一账号整体失陷时仍需独立信任来源。
@@ -44,7 +44,7 @@ sha256sum -c "$ipa.sha256"
 先安装支持 Ed25519 的可信 OpenSSL，并确保 `openssl` 可用。以下脚本会拒绝公钥不匹配、多个 IPA、验签失败及 IPA 哈希不匹配：
 
 ```powershell
-$pin = '5ff95791ed2b62bf31071d31bb2a20b88d86e93f5f984d9c4c6c65d8270ef616'
+$pin = 'e6ef6c59bc85401c19cf2a44f950913e5972753e829568796cf0885a5d39078d'
 if ((Get-FileHash .\Trio-release-ed25519.pub.txt -Algorithm SHA256).Hash.ToLowerInvariant() -ne $pin) { throw 'Public key mismatch' }
 $files = @(Get-ChildItem -File | Where-Object { $_.Name -match '^Trio-v[0-9]+\.[0-9]+\.[0-9]+\.ipa$' })
 if ($files.Count -ne 1) { throw 'Expected exactly one official IPA' }
