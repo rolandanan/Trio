@@ -14,14 +14,15 @@ from pathlib import Path, PurePosixPath
 
 FORBIDDEN={'.mobileprovision','.provisionprofile','.p12','.pfx','.p8','.key','.pem','.cer','.der','.sqlite','.sqlite3','.db','.store','.storedata','.realm','.swift','.swiftinterface','.swiftmodule','.swiftdoc','.swiftsourceinfo','.bcsymbolmap','.xcconfig','.xcuserstate'}
 PRIVATE_KEY=re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----')
-PUBLIC_KEY_SHA256='5ff95791ed2b62bf31071d31bb2a20b88d86e93f5f984d9c4c6c65d8270ef616'
+PUBLIC_KEY_SHA256='e6ef6c59bc85401c19cf2a44f950913e5972753e829568796cf0885a5d39078d'
+TRUSTED_PUBLIC_KEY_SHA256S={PUBLIC_KEY_SHA256,'5ff95791ed2b62bf31071d31bb2a20b88d86e93f5f984d9c4c6c65d8270ef616'}
 
 def verify_origin(path):
     """Verify the existing raw Ed25519 signature over the exact checksum bytes."""
     key=path.parent/'Trio-release-ed25519.pub.txt'
     checksum=Path(str(path)+'.sha256'); signature=Path(str(checksum)+'.sig')
     if not all(p.is_file() for p in [key,checksum,signature]):return ['missing source verification file']
-    if hashlib.sha256(key.read_bytes()).hexdigest()!=PUBLIC_KEY_SHA256:return ['untrusted release public key']
+    if hashlib.sha256(key.read_bytes()).hexdigest() not in TRUSTED_PUBLIC_KEY_SHA256S:return ['untrusted release public key']
     try: text=checksum.read_text(encoding='ascii')
     except (UnicodeError,OSError):return ['invalid checksum encoding']
     match=re.fullmatch(r'([0-9a-fA-F]{64})[ \t]+\*?([^\r\n]+)\n?',text)
