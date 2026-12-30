@@ -62,13 +62,6 @@
 
 以上为 AI 生成的功能示意图，点击可放大。图中文字、金额及布局以应用实际显示为准。
 
-## 实际界面
-
-以下均为真实 App 模拟器截图：首页展示空数据环境，其余使用历史虚构演示数据，界面细节可能与当前版本不同。
-
-<p><img src="screenshots/07-home-v131.png" width="260" alt="Trio 首页空数据演示"> <img src="screenshots/02-money.png" width="260" alt="账单记录"> <img src="screenshots/03-subscriptions.png" width="260" alt="订阅管理"></p>
-<p><img src="screenshots/04-things.png" width="260" alt="物品管理"> <img src="screenshots/05-dark-mode.png" width="260" alt="深色模式"></p>
-
 ## 按自己的方式使用
 
 自定义首页，切换深色模式，使用完整文件备份或 WebDAV。小组件与快捷指令已实现，完整系统交互仍在验收；可用性取决于设备、系统和签名授权。
