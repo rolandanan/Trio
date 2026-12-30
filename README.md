@@ -3,7 +3,9 @@
 <p align="center"><strong>账单 · 订阅 · 物品</strong></p>
 <p align="center">让每一笔支出、每一项订阅、每一件物品，都有清晰的记录。</p>
 
-一款本地优先的 iOS 个人财务与物品管理 App，将日常记账、订阅管理和物品管理整合在一个应用中。
+这个月还剩多少预算？下周有哪些订阅要扣款？买来的相机平均每天花了多少钱？Trio 把这些信息放进同一个 iPhone 首页，记录默认保存在本机。
+
+[功能图览](#功能图览) · [AI 记账预览](#ai-记账预览) · [使用指南](docs/USER_GUIDE.md) · [下载与安装](docs/INSTALLATION.md)
 
 <p align="center">
 <a href="https://github.com/rolandanan/Trio/releases/latest"><img src="https://img.shields.io/github/v/release/rolandanan/Trio?label=Version" alt="最新正式版本"></a>
@@ -30,19 +32,35 @@
 3. 包内包含 Widget 扩展。免费 Apple 个人团队签名通常需 7 天续签，并受 App ID / 已安装应用额度约束；扩展和 App Group 必须正确处理，不能只签主 App。具体额度以 [Apple 个人团队说明](https://developer.apple.com/help/account/basics/about-your-developer-account)与工具当前说明为准。
 4. **覆盖升级前先导出完整 JSON 备份，不要先卸载旧 App。** 真机升级、正常重签名及部分系统交互仍待完整验收，详见安装指南。
 
-## 三种记录，一个地方
+## AI 记账预览
 
-### 账单、储值卡与预算
+> **v1.4.1 体验预告** · 以下新功能尚未包含在上方正式版中，语音输入仍在进行设备兼容性验证。
 
-记录收入和支出，管理分类与预算，在账单页三段切换中集中管理门店储值卡（三秒核销、充赠折扣折算、防重复记账与条形码扫码展示），并通过账单日历、趋势与分类报表掌握资金流动；快捷记账减少重复操作。
+在首页点 **AI 记账**，打字或按住说话。例如「昨天晚上八点微信打车 23.50 元」，Trio 会先生成一笔草稿。
 
-### 订阅与续费
+| 时间 | 收支 | 分类 | 金额 | 支付方式 |
+| --- | --- | --- | ---: | --- |
+| 昨天 20:00 | 支出 | 交通 | ¥23.50 | 微信 |
 
-集中管理周期费用、续费日期、提醒和实际付款记录，在续费日历中安排接下来的支出。
+核对后再保存。识别有误可以直接修改，按住说话时上滑可取消。文字由本地规则解析，分类不明时，可用的 Apple 端侧模型会尝试补充分类。语音需要设备支持离线中文识别。
 
-### 物品与持有成本
+新版还增加了**深色桌面图标**、按本月或今年**分享 CSV 账单**、可复制的小红书联系方式，以及供局域网客户端读取本月收支汇总的**只读 MCP**。[了解使用条件与隐私设置](docs/USER_GUIDE.md#新版功能预览)
 
-保存物品照片、购买时间和价格，查看持有时长与日均成本，管理库存、维修及出售记录。
+## 功能图览
+
+<p align="center"><a href="assets/features/overview.jpg"><img src="assets/features/overview.jpg" width="480" alt="Trio 总览：账单、订阅、物品与个人设置"></a></p>
+
+| 首页 · 本月收支 | 账单 · 分类与预算 | 订阅 · 续费日历 |
+| :---: | :---: | :---: |
+| [![首页财务总览](assets/features/home.jpg)](assets/features/home.jpg) | [![账单周视图与分类卡片](assets/features/bills.jpg)](assets/features/bills.jpg) | [![订阅费用和到期提醒](assets/features/subscriptions.jpg)](assets/features/subscriptions.jpg) |
+| 查看本月收入、支出和结余，跟踪预算使用进度。 | 按日期查流水，切换分类报表，管理门店储值卡。 | 查看近期续费日期和预计支出，提前设置提醒。 |
+
+| 物品 · 日均成本 | 我的 · 快捷操作与隐私 |
+| :---: | :---: |
+| <a href="assets/features/things.jpg"><img src="assets/features/things.jpg" width="310" alt="相机的购买价格、持有天数与日均成本"></a> | <a href="assets/features/settings.jpg"><img src="assets/features/settings.jpg" width="310" alt="自动记账、小组件与金额隐私设置"></a> |
+| 记录购买、维修和出售。以 600 元的相机为例，使用 335 天，单算购入价约为 1.79 元／天。 | 设置基准货币、分类和主题，配置快捷指令及小组件金额隐私。 |
+
+以上为 AI 生成的功能示意图，点击可放大。图中文字、金额及布局以应用实际显示为准。
 
 ## 实际界面
 
@@ -78,6 +96,8 @@ MCowBQYDK2VwAyEAczY+nrMUs8HR3MOiXSDDiQ3ZKPMU8/diWEvPxUqEMQM=
 首次取得公钥后应通过可信渠道核对并独立保存；README、Release 和公钥若都来自同一受侵账户，不能构成完全独立的信任。请在重签名前验证清单签名和 IPA 哈希。详见[跨平台验签指南](docs/VERIFY_RELEASE.md)。
 
 ## 用户反馈与版权
+
+小红书搜索用户 **Rolanddaan**，可私信反馈使用体验。公开问题请附上系统版本、Trio 版本和复现步骤。
 
 [报告问题](https://github.com/rolandanan/Trio/issues/new?template=bug_report.md) · [功能建议](https://github.com/rolandanan/Trio/issues/new?template=feature_request.md) · [私密报告安全漏洞](https://github.com/rolandanan/Trio/security/advisories/new)
 
