@@ -5,7 +5,7 @@
 
 这个月还剩多少预算？下周有哪些订阅要扣款？买来的相机平均每天花了多少钱？Trio 把这些信息放进同一个 iPhone 首页，记录默认保存在本机。
 
-[功能图览](#功能图览) · [AI 记账预览](#ai-记账预览) · [使用指南](docs/USER_GUIDE.md) · [下载与安装](docs/INSTALLATION.md)
+[功能图览](#功能图览) · [AI 记账](#ai-记账) · [使用指南](docs/USER_GUIDE.md) · [下载与安装](docs/INSTALLATION.md)
 
 <p align="center">
 <a href="https://github.com/rolandanan/Trio/releases/latest"><img src="https://img.shields.io/github/v/release/rolandanan/Trio?label=Version" alt="最新正式版本"></a>
@@ -18,9 +18,9 @@
 
 
 <!-- release-current:start -->
-当前公开正式版本：**Trio v1.3.6**
+当前公开正式版本：**Trio v1.4.1**
 
-**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.3.6/Trio-v1.3.6.ipa)**
+**[下载最新 IPA](https://github.com/rolandanan/Trio/releases/download/v1.4.1/Trio-v1.4.1.ipa)**
 <!-- release-current:end -->
 
 [安装指南](docs/INSTALLATION.md) · [更新日志](CHANGELOG.md) · [历史版本](https://github.com/rolandanan/Trio/releases)
@@ -32,19 +32,17 @@
 3. 包内包含 Widget 扩展。免费 Apple 个人团队签名通常需 7 天续签，并受 App ID / 已安装应用额度约束；扩展和 App Group 必须正确处理，不能只签主 App。具体额度以 [Apple 个人团队说明](https://developer.apple.com/help/account/basics/about-your-developer-account)与工具当前说明为准。
 4. **覆盖升级前先导出完整 JSON 备份，不要先卸载旧 App。** 真机升级、正常重签名及部分系统交互仍待完整验收，详见安装指南。
 
-## AI 记账预览
+## AI 记账
 
-> **v1.4.1 体验预告** · 以下新功能尚未包含在上方正式版中，语音输入仍在进行设备兼容性验证。
-
-在首页点 **AI 记账**，打字或按住说话。例如「昨天晚上八点微信打车 23.50 元」，Trio 会先生成一笔草稿。
+在首页点 **AI 记账**，输入文字、轻点麦克风说话，或拍照识别小票。例如「昨天晚上八点微信打车 23.50 元」，Trio 会先生成一笔草稿。
 
 | 时间 | 收支 | 分类 | 金额 | 支付方式 |
 | --- | --- | --- | ---: | --- |
 | 昨天 20:00 | 支出 | 交通 | ¥23.50 | 微信 |
 
-核对后再保存。识别有误可以直接修改，按住说话时上滑可取消。文字由本地规则解析，分类不明时，可用的 Apple 端侧模型会尝试补充分类。语音需要设备支持离线中文识别。
+核对后再保存。识别有误可以直接修改。文字由本地规则解析，分类不明时，可用的 Apple 端侧模型会尝试补充分类。语音需要设备支持离线中文识别。
 
-新版还增加了**深色桌面图标**、按本月或今年**分享 CSV 账单**、可复制的小红书联系方式，以及供局域网客户端读取本月收支汇总的**只读 MCP**。[了解使用条件与隐私设置](docs/USER_GUIDE.md#新版功能预览)
+新版还增加了**深色桌面图标**、按本月或今年**分享 CSV 账单**、可复制的小红书联系方式，以及供局域网客户端读取本月收支汇总的**只读 MCP**。[了解使用条件与隐私设置](docs/USER_GUIDE.md#新版功能)
 
 ## 功能图览
 
@@ -73,6 +71,8 @@ Trio 采用本地优先的数据管理设计。主动使用 WebDAV、局域网�
 [隐私说明](PRIVACY.md) · [安全说明](SECURITY.md) · [使用指南](docs/USER_GUIDE.md)
 
 ## 官方来源验证
+
+v1.4.1 提供 [SHA-256 校验文件](https://github.com/rolandanan/Trio/releases/download/v1.4.1/Trio-v1.4.1.ipa.sha256)，用于核对下载文件的完整性。本版未附 Ed25519 来源签名。以下验签步骤适用于提供签名文件的版本。
 
 固定发布公钥：[Trio-release-ed25519.pub.txt](docs/Trio-release-ed25519.pub.txt)。以下指纹采用 **PEM 文件原始字节（UTF-8、LF 换行及末尾换行）SHA-256**，不是 DER 或 SSH 指纹：
 
